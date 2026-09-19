@@ -18,9 +18,9 @@
 		"puffish_attributes.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.18.4",
+		"fabricloader": ">=0.19.5",
 		"fabric-api": "*",
-		"minecraft": "*",
+		"minecraft": ">=26.3",
 		"java": ">=17"
 	},
 	"breaks": {

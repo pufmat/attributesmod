@@ -29,7 +29,7 @@ public abstract class ApplyBonusCountMixin {
 			ordinal = 0
 	)
 	private int modifyVariableAtProcess(int value, ItemStack itemStack, LootContext context) {
-		if (enchantment.is(Enchantments.FORTUNE) && context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof Player player) {
+		if (enchantment.is(Enchantments.FORTUNE) && context.getOptional(LootContextParams.THIS_ENTITY) instanceof Player player) {
 			var fortune = DynamicModification.create()
 					.withPositive(PuffishAttributes.FORTUNE, player)
 					.applyTo(value);
