@@ -230,15 +230,15 @@ public abstract class LivingEntityMixin {
 
 		if (source.getAttacker() instanceof LivingEntity attacker) {
 			var dmShred = DynamicModification.create();
-			dmShred.withNegative(PuffishAttributes.RESISTANCE_SHRED, attacker);
+			dmShred.withPositive(PuffishAttributes.RESISTANCE_SHRED, attacker);
 			if (kind.isMagic()) {
-				dmShred.withNegative(PuffishAttributes.MAGIC_RESISTANCE_SHRED, attacker);
+				dmShred.withPositive(PuffishAttributes.MAGIC_RESISTANCE_SHRED, attacker);
 			} else {
 				if (kind.isProjectile()) {
-					dmShred.withNegative(PuffishAttributes.RANGED_RESISTANCE_SHRED, attacker);
+					dmShred.withPositive(PuffishAttributes.RANGED_RESISTANCE_SHRED, attacker);
 				}
 				if (kind.isMelee()) {
-					dmShred.withNegative(PuffishAttributes.MELEE_RESISTANCE_SHRED, attacker);
+					dmShred.withPositive(PuffishAttributes.MELEE_RESISTANCE_SHRED, attacker);
 				}
 			}
 
