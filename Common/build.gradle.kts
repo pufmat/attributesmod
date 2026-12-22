@@ -5,22 +5,23 @@ plugins {
     id("checkstyle")
 }
 
-base.archivesName.set("${project.properties["archives_base_name"]}")
-version = "${project.properties["mod_version"]}-${project.properties["minecraft_version"]}-common"
-group = "${project.properties["maven_group"]}"
+base.archivesName.set("${property("archives_base_name")}")
+version = "${property("mod_version")}-${property("minecraft_version")}-common"
+group = "${property("maven_group")}"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+	toolchain.languageVersion = JavaLanguageVersion.of(25)
 
     withSourcesJar()
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:${project.properties["minecraft_version"]}")
+    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
 
-    compileOnly("net.fabricmc:sponge-mixin:${project.properties["mixin_version"]}")
-    compileOnly("io.github.llamalad7:mixinextras-common:${project.properties["mixinextras_version"]}")
+    compileOnly("net.fabricmc:sponge-mixin:${property("mixin_version")}")
+    compileOnly("io.github.llamalad7:mixinextras-common:${property("mixinextras_version")}")
 }
 
 sourceSets.main {
