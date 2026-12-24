@@ -25,10 +25,10 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
 			},
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/util/Mth;clamp(JJJ)J"
+					target = "Ljava/lang/Math;clamp(JII)I"
 			)
 	)
-	private long modifyExpressionValueAtClamp(long value) {
+	private int modifyExpressionValueAtClamp(int value) {
 		return Math.max(1, Math.round(DynamicModification.create()
 				.withPositive(PuffishAttributes.REPAIR_COST, player)
 				.applyTo(value)));

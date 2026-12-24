@@ -20,7 +20,7 @@ public abstract class FoodDataMixin {
 			method = "tick",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/server/level/ServerPlayer;heal(F)V"
+					target = "Lnet/minecraft/server/level/ServerPlayer;healNaturally(F)V"
 			)
 	)
 	private void wrapOperationAtHeal(ServerPlayer player, float amount, Operation<Void> operation) {
